@@ -1,0 +1,50 @@
+{
+ "name": "alben",
+ "link": "https://www.twitch.tv/xrohat/clip/ZealousVastBorkTBTacoRight-Nzs2sPqqzXGZeiFT",
+ "kontext": {"titel": "hhjk (sagt nichts)", "streamer": "xRohat", "kategorie": "Just Chatting", "dauer": 30},
+ "witz": "Rohat hört, dass Haftbefehl zwei neue Alben draußen hat, und hält es für Quatsch (\"Was labert ihr?\"). Dann schaut er bei Spotify nach, und es stimmt wirklich.",
+ "teile": [[0.19, 2.76], [4.03, 5.94], [10.45, 10.95], [11.68, 12.78], [13.71, 15.12]],
+ "szenen": [
+  {"von": 0.0, "bis": 11.667, "modus": "fullcam", "naht": 1000, "cam": [0, 0, 1920, 1080], "cam_zoom": 1.71, "spiel": null},
+  {"von": 11.667, "bis": 30.0, "modus": "gameplay", "naht": 780, "cam": [1403, 0, 517, 290], "cam_zoom": 1.3, "spiel": [90, 0, 1023, 1080]}
+ ],
+ "gesicht_datei": "arbeit/gesicht.json",
+ "worte": [
+  {"von": 0.3, "bis": 0.95, "text": "HAFT", "farbe": "weiss"},
+  {"von": 0.95, "bis": 1.32, "text": "ZWEI", "farbe": "weiss"},
+  {"von": 1.32, "bis": 2.0, "text": "NEUE ALBEN?", "farbe": "weiss"},
+  {"von": 2.0, "bis": 2.24, "text": "WAS", "farbe": "weiss"},
+  {"von": 2.24, "bis": 2.76, "text": "LABERT IHR?", "farbe": "weiss"},
+  {"von": 4.1, "bis": 4.6, "text": "HAFTBEFEHL", "farbe": "weiss"},
+  {"von": 4.6, "bis": 5.05, "text": "HAT GERADE", "farbe": "weiss"},
+  {"von": 5.05, "bis": 5.48, "text": "ZWEI NEUE", "farbe": "weiss"},
+  {"von": 5.48, "bis": 5.7, "text": "ALBEN", "farbe": "weiss"},
+  {"von": 5.7, "bis": 5.94, "text": "GEDROPPT", "farbe": "weiss"},
+  {"von": 10.5, "bis": 10.95, "text": "WIE?", "farbe": "weiss"},
+  {"von": 11.72, "bis": 12.02, "text": "ER HAT", "farbe": "weiss"},
+  {"von": 12.02, "bis": 12.24, "text": "WIRKLICH", "farbe": "weiss"},
+  {"von": 12.24, "bis": 12.48, "text": "ALBEN", "farbe": "weiss"},
+  {"von": 12.48, "bis": 12.78, "text": "GEDROPPT", "farbe": "weiss"},
+  {"von": 13.8, "bis": 14.56, "text": "GOTTLOS", "farbe": "weiss"}
+ ],
+ "blitze": [
+  {"t": 11.7, "art": "weiss"},
+  {"t": 12.5, "art": "gruen", "sound": "wink"}
+ ],
+ "zoom": [
+  {"von": 2.0, "bis": 2.76, "auf": 1.06}
+ ],
+ "unten": [
+  {"von": 0.19, "bis": 2.76, "datei": "material/haftbefehl_rapper_1.jpg", "fahrt": "rein"},
+  {"von": 4.03, "bis": 11.66, "datei": "material/haftbefehl_rapper_3.jpg", "fahrt": "links"}
+ ],
+ "kleber": [
+  {"von": 5.1, "bis": 10.45, "datei": "material/haftbefehl_gottlos.jpg", "b": 0.4, "x": 0.27, "y": 0.5, "sound": "pop"},
+  {"von": 5.42, "bis": 10.45, "datei": "material/haftbefehl_licht.jpg", "b": 0.4, "x": 0.73, "y": 0.5, "sound": "pop"}
+ ],
+ "sfx": [
+  {"t": 4.05, "sound": "weiss"}
+ ],
+ "musik": {"track": "veridis_quo", "teil": "beat", "von": 81.485, "abstand": 25, "grund": "laessige Ansage, dann stimmt es wirklich"},
+ "lufs": -12
+}

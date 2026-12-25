@@ -1,0 +1,40 @@
+{
+ "_hinweis": "Die fuenf Sounds, die in deutschen Streamer-Clips im Hintergrund laufen. Die Dateien selbst sind nicht dabei (fremde Musik), hier stehen Titel, Link und Dateiname. Datei nach <arbeitsordner>/02_Material/musik/ legen, die Endung ist egal (wav, mp3, m4a, webm ...). Eigene Sounds nicht hier eintragen, sondern mit  python musik.py dazu <datei>  (landet in eigene.json im selben Ordner, ein Update fasst das nie an).",
+ "_felder": "teile = Abschnitte des Stuecks mit eigener Stimmung. starts = gute Einstiege in Sekunden, immer am Anfang einer Melodie oder eines Taktes. strecken = [von, bis] ohne Pause und ohne Gesang, am Ende einer Strecke geht es in der naechsten weiter, nach der letzten wieder in der ersten. blende = Sekunden, in denen das alte Stueck dabei ausklingt. Alle Zeiten gelten fuer die Fassung hinter dem Link.",
+ "veridis_quo": {
+  "titel": "Veridis Quo", "von_wem": "Daft Punk", "datei": "veridis_quo.wav", "link": "https://www.youtube.com/watch?v=TCd6PfxOy0Y",
+  "klang": "ruhiger elektronischer Beat mit Orgelmelodie, 107 Schlaege je Minute, sehr gleichmaessig",
+  "passt": "Der Allrounder, geht fast immer: laessige oder dreiste Ansagen, Konter, Fakten, jemand bleibt bei etwas Verruecktem ganz ruhig",
+  "nicht": "herzliche oder wirklich ruhige Geschichten, dafuer ist der Beat zu praesent",
+  "teile": [{"name": "beat", "stimmung": ["cool", "albern", "chaos", "nachdenklich"], "starts": [56.785, 81.485, 99.445], "strecken": [[56.785, 247.63]], "blende": 0.3}]
+ },
+ "intervallo_ii": {
+  "titel": "Intervallo II (aus dem Film Veruschka)", "von_wem": "Ennio Morricone", "datei": "intervallo_ii.wav", "link": "https://www.youtube.com/watch?v=dKBmBQ-KOJI",
+  "klang": "Streicher, Klavier und Celesta, langsam, wehmuetig und elegant, wie eine alte Liebesszene",
+  "passt": "gespieltes Drama: Herzschmerz, Verrat, beleidigt, jemand nimmt eine Kleinigkeit viel zu ernst, uebertrieben romantisch",
+  "nicht": "Geschrei und Hektik, und nie unter echtem Leid (dann wirkt es wie Spott)",
+  "teile": [{"name": "streicher", "stimmung": ["drama", "ruhig"], "starts": [111.65, 177.5, 68.55], "strecken": [[111.65, 135.15], [177.5, 196.8], [68.55, 88.85], [15.25, 32.3]], "blende": 0.35}]
+ },
+ "ts_pmo": {
+  "titel": "Ts Pmo", "von_wem": "Bedtime Baby Lullabies", "datei": "ts_pmo.wav", "link": "https://www.youtube.com/watch?v=wNjoD47CdOA",
+  "klang": "Schlaflied mit Spieluhr und gezupften Streichern, weich und dunkel, immer gleich laut",
+  "passt": "Quatsch im ernsten Ton, unschuldig getan, peinliche Momente, genervt wegen nichts, suesse Reaktionen. Der Witz ist der Gegensatz: Schlaflied unter Bloedsinn",
+  "nicht": "grosse Triumphe und alles, was wirklich laut und wild ist",
+  "teile": [{"name": "spieluhr", "stimmung": ["albern", "ruhig"], "starts": [3.61, 11.35, 50.06, 65.545], "strecken": [[3.61, 158.45]], "blende": 0.3}]
+ },
+ "zelda_title_theme": {
+  "titel": "Title Theme (The Legend of Zelda: Ocarina of Time)", "von_wem": "Koji Kondo", "datei": "zelda_title_theme.wav", "link": "https://www.youtube.com/watch?v=xY8U9byTrzI",
+  "klang": "Ocarina und Klavier, weit und ruhig, kein Schlagzeug, sehr nostalgisch",
+  "passt": "jemand erzaehlt eine Geschichte oder einen Traum, Erinnerungen, herzliche und ehrliche Momente, stille Komik",
+  "nicht": "Hektik, Beleidigungen, schnelle Wortwechsel",
+  "teile": [{"name": "ocarina", "stimmung": ["ruhig", "nachdenklich", "drama"], "starts": [15.87, 22.35], "strecken": [[15.87, 65.44]], "blende": 1.4}]
+ },
+ "kairi_crystal": {
+  "titel": "Crystal of Faded Childhood", "von_wem": "Kairi The Maid", "datei": "kairi_crystal.wav", "link": "https://www.youtube.com/watch?v=RXHsm7x7d5I",
+  "klang": "dunkle, hallige Gitarrenflaechen, ab Sekunde 42 ein schneller, gebrochener Schlagzeug-Beat",
+  "passt": "beat: Ausraster, Schreie, Hektik, grosser Gewinn, alle reden durcheinander. ruhig: tiefsinnige Saetze, nachts um drei, jemand meint etwas bitterernst",
+  "nicht": "beat nie unter leises Erzaehlen, der Beat zieht dann mehr Aufmerksamkeit als die Stimme",
+  "teile": [{"name": "beat", "stimmung": ["chaos", "cool"], "starts": [42.685, 94.685, 181.35], "strecken": [[42.685, 128.02], [181.35, 256.02]], "blende": 0.2},
+            {"name": "ruhig", "stimmung": ["nachdenklich", "cool"], "starts": [0.015, 21.35], "strecken": [[0.015, 42.66]], "blende": 0.1}]
+ }
+}

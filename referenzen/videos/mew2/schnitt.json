@@ -1,0 +1,66 @@
+{
+ "name": "trymacs-mew",
+ "link": "https://www.twitch.tv/trymacs/clip/BlindingFragileDumplingsKAPOW-Dp4kNoIJrXBp6h5Y",
+ "kontext": {"titel": "RGB Mew", "streamer": "Trymacs", "kategorie": "Just Chatting", "stream_titel": "5.000€ Opening Jagd nach dem RGB Mew! Danach schenke ich meinem Mods Alles! Später Carrot Planet !ESN !Wolt !Nobomi !Prepmymeal !Loco !Dolly", "dauer": 70},
+ "witz": "Aus dem Chat kommt die Frage, ob schon ein deutscher Streamer das RGB Mew gezogen hat. Trymacs sagt \"Ich weiß es nicht\" und deckt es im selben Satz auf (14,4 s), dann schreit er zwei Sekunden lang.",
+ "teile": [[10.42, 18.75], [19.3, 20.75], [21.3, 22.9], [23.65, 27.7], [32.6, 35.1], [36.35, 38.35], [40.3, 41.6], [47.95, 49.4], [55.55, 59.5], [61.95, 63.15], [63.85, 66.19]],
+ "szenen": [
+  {"von": 0.0, "bis": 70.033, "modus": "gameplay", "naht": 780, "cam": [1230, 420, 690, 660], "cam_zoom": 1.2, "spiel": [400, 75, 900, 950]}
+ ],
+ "gesicht_datei": "arbeit/gesicht.json",
+ "sperren": [[1320, 0, 320, 680]],
+ "worte": [
+  {"von": 10.6, "bis": 10.98, "text": "HAT EIN"},
+  {"von": 11.0, "bis": 11.36, "text": "DEUTSCHER"},
+  {"von": 11.38, "bis": 11.74, "text": "STREAMER SCHON"},
+  {"von": 11.76, "bis": 12.44, "text": "RGB MEW"},
+  {"von": 12.46, "bis": 13.0, "text": "GEZOGEN?"},
+  {"von": 13.98, "bis": 14.28, "text": "ICH WEISS"},
+  {"von": 14.3, "bis": 14.62, "text": "ES NICHT"},
+  {"von": 14.8, "bis": 16.95, "text": "*SCHREIT*", "farbe": "tuerkis", "px": 150},
+  {"von": 17.6, "bis": 18.5, "text": "OH GOTT!", "px": 150},
+  {"von": 19.5, "bis": 20.3, "text": "OH GOTT!", "px": 150},
+  {"von": 21.45, "bis": 21.95, "text": "ACH DU"},
+  {"von": 21.97, "bis": 22.75, "text": "SCHEISSE!"},
+  {"von": 24.1, "bis": 24.7, "text": "ACH DU SCHEISSE"},
+  {"von": 24.79, "bis": 25.3, "text": "ICH HAB ES NICHT"},
+  {"von": 25.42, "bis": 25.8, "text": "IM LEBEN"},
+  {"von": 25.82, "bis": 26.1, "text": "NICHT MEHR"},
+  {"von": 26.12, "bis": 26.65, "text": "WIRKLICH GEHALTEN"},
+  {"von": 33.0, "bis": 33.5, "text": "ICH HÄTTE NICHT"},
+  {"von": 33.5, "bis": 33.72, "text": "GEDACHT"},
+  {"von": 33.74, "bis": 34.1, "text": "DASS ES DIE"},
+  {"von": 34.12, "bis": 34.42, "text": "WIRKLICH GIBT"},
+  {"von": 34.45, "bis": 34.8, "text": "ICH KANN ES"},
+  {"von": 34.82, "bis": 35.1, "text": "NICHT GLAUBEN"},
+  {"von": 36.4, "bis": 37.2, "text": "ICH HAB"},
+  {"von": 37.45, "bis": 38.2, "text": "LOSGELASSEN"},
+  {"von": 40.45, "bis": 40.75, "text": "ICH HAB'S"},
+  {"von": 40.77, "bis": 41.5, "text": "LOSGELASSEN"},
+  {"von": 48.0, "bis": 48.45, "text": "ICH WILL DIE"},
+  {"von": 48.47, "bis": 48.9, "text": "KARTE NICHT"},
+  {"von": 48.92, "bis": 49.4, "text": "ANFASSEN"},
+  {"von": 55.6, "bis": 56.4, "text": "ES IST DA"},
+  {"von": 56.7, "bis": 57.1, "text": "ICH HABE"},
+  {"von": 57.12, "bis": 58.38, "text": "63.000 €", "px": 160},
+  {"von": 58.4, "bis": 59.38, "text": "AUSGEGEBEN"},
+  {"von": 62.0, "bis": 62.45, "text": "UM DIE"},
+  {"von": 62.47, "bis": 63.05, "text": "SELTENSTE"},
+  {"von": 63.95, "bis": 64.7, "text": "POKÉMON-KARTE"},
+  {"von": 64.72, "bis": 65.3, "text": "ZU ZIEHEN"},
+  {"von": 65.32, "bis": 66.1, "text": "ALLER ZEITEN"}
+ ],
+ "blitze": [
+  {"t": 14.86, "art": "gruen", "sound": "wink"},
+  {"t": 59.36, "art": "rot", "sound": "vineboom"}
+ ],
+ "zoom": [
+  {"von": 13.9, "bis": 16.9, "auf": 1.08}
+ ],
+ "spielfahrt": [
+  {"von": 23.65, "bis": 70.033, "rect": [610, 150, 620, 654]}
+ ],
+ "musik": {"track": "kairi_crystal", "teil": "beat", "von": 42.685, "abstand": 25, "grund": "Er zieht die seltenste Karte und schreit: Chaos"},
+ "lufs": -12,
+ "gesicht_tiefer": -0.02
+}

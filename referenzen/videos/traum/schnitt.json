@@ -1,0 +1,69 @@
+{
+ "name": "traum",
+ "link": "https://www.twitch.tv/xrohat/clip/EsteemedTransparentSpindleKreygasm-GRI29OQakH5LiWqn",
+ "kontext": {"titel": "Gottlos", "streamer": "xRohat", "kategorie": "Just Chatting", "stream_titel": "WWWWWWWWWW | !wolt !idealo !inzone !supercell !scuf", "dauer": 39},
+ "witz": "Kony fragt Gina ernst nach ihrem Traum (eigenes Geld, eigene Karriere, Schauspielerin, Inshallah), alle hoeren zu, und Marli macht trocken aus dem Inshallah ein 'Outshallah that shit, immediately'. Pointe endet bei 24,9 s, danach kippen alle um.",
+ "teile": [[1.0, 7.2], [7.51, 10.84], [14.19, 15.08], [16.1, 17.62], [18.41, 19.4], [20.05, 29.22]],
+ "szenen": [
+  {"von": 0, "bis": 9.9, "modus": "call", "naht": 960, "oben": "kony", "unten": "gina"},
+  {"von": 9.9, "bis": 16.1, "modus": "call", "naht": 960, "oben": "marli", "unten": "gina"},
+  {"von": 16.1, "bis": 21.85, "modus": "call", "naht": 960, "oben": "kony", "unten": "gina"},
+  {"von": 21.85, "bis": 22.9, "modus": "call", "naht": 960, "oben": "kony", "unten": "rohat"},
+  {"von": 22.9, "bis": 24.98, "modus": "call", "naht": 960, "oben": "marli", "unten": "gina"},
+  {"von": 24.98, "bis": 26.7, "modus": "call", "naht": 960, "oben": "kony2", "unten": "rohat"},
+  {"von": 26.7, "bis": 28.0, "modus": "call", "naht": 960, "oben": "coach", "unten": "65"},
+  {"von": 28.0, "bis": 39.0, "modus": "call", "naht": 960, "oben": "marli", "unten": "gina"}
+ ],
+ "cams": {
+  "65": {"rect": [94, 52, 568, 280], "zoom": 1.3},
+  "coach": {"rect": [676, 52, 568, 316], "zoom": 1.3},
+  "gina": {"rect": [1452, 51, 181, 318], "zoom": 1.0, "farbe": "gelb"},
+  "inscope": {"rect": [94, 382, 568, 316], "zoom": 1.5},
+  "kony": {"rect": [676, 382, 568, 316], "zoom": 1.0, "farbe": "weiss"},
+  "marli": {"rect": [1258, 382, 568, 316], "zoom": 1.45, "farbe": "orange"},
+  "rohat": {"rect": [385, 712, 568, 316], "zoom": 1.35, "farbe": "gruen"},
+  "mec": {"rect": [967, 712, 568, 316], "zoom": 1.1},
+  "kony2": {"rect": [676, 382, 568, 278], "zoom": 1.0, "weg": "kony"}
+ },
+ "gesicht_datei": "arbeit/gesicht.json",
+ "worte": [
+  {"von": 1.1, "bis": 1.6, "text": "DU WILLST", "wer": "kony"},
+  {"von": 1.6, "bis": 1.86, "text": "LIEBER", "wer": "kony"},
+  {"von": 1.86, "bis": 2.95, "text": "UNABHÄNGIG", "wer": "kony"},
+  {"von": 2.95, "bis": 3.38, "text": "SEIN UND", "wer": "kony"},
+  {"von": 3.38, "bis": 4.02, "text": "DEIN EIGENES", "wer": "kony"},
+  {"von": 4.02, "bis": 4.6, "text": "GELD VERDIENEN", "wer": "kony"},
+  {"von": 4.6, "bis": 5.02, "text": "ODER WILLST", "wer": "kony"},
+  {"von": 5.02, "bis": 5.8, "text": "DU LIEBER", "wer": "kony"},
+  {"von": 5.8, "bis": 6.3, "text": "DEN MANN", "wer": "kony"},
+  {"von": 6.34, "bis": 7.1, "text": "DER PROVIDET?", "wer": "kony"},
+  {"von": 7.68, "bis": 8.1, "text": "ICH WILL", "wer": "gina"},
+  {"von": 8.1, "bis": 8.9, "text": "IMMER MEIN", "wer": "gina"},
+  {"von": 8.92, "bis": 9.46, "text": "EIGENES GELD", "wer": "gina"},
+  {"von": 9.48, "bis": 9.86, "text": "VERDIENEN", "wer": "gina"},
+  {"von": 9.88, "bis": 10.3, "text": "UND MEINE EIGENE", "wer": "gina"},
+  {"von": 10.32, "bis": 10.84, "text": "KARRIERE", "wer": "gina"},
+  {"von": 14.2, "bis": 14.7, "text": "ALSO", "wer": "gina"},
+  {"von": 14.72, "bis": 15.08, "text": "NIEMALS", "wer": "gina"},
+  {"von": 16.3, "bis": 16.84, "text": "INSHALLAH", "wer": "kony"},
+  {"von": 16.86, "bis": 17.6, "text": "SCHAUSPIELERIN", "wer": "kony"},
+  {"von": 18.5, "bis": 19.0, "text": "INSHALLAH", "wer": "gina"},
+  {"von": 19.0, "bis": 19.4, "text": "JA", "wer": "gina"},
+  {"von": 20.16, "bis": 20.42, "text": "ICH DRÜCK DIR", "wer": "kony"},
+  {"von": 20.44, "bis": 20.9, "text": "AUF JEDEN FALL", "wer": "kony"},
+  {"von": 20.92, "bis": 21.44, "text": "DEN", "wer": "kony"},
+  {"von": 21.46, "bis": 22.1, "text": "DAUMEN", "wer": "kony"},
+  {"von": 23.2, "bis": 23.84, "text": "OUTSHALLAH", "wer": "marli", "px": 150},
+  {"von": 23.86, "bis": 24.36, "text": "THAT SHIT", "wer": "marli"},
+  {"von": 24.38, "bis": 25.0, "text": "IMMEDIATELY", "wer": "marli", "px": 150}
+ ],
+ "blitze": [
+  {"t": 10.78, "art": "gruen", "sound": "wink", "staerke": 0.9},
+  {"t": 24.92, "art": "rot", "sound": "vineboom"}
+ ],
+ "zoom": [
+  {"von": 22.95, "bis": 24.98, "auf": 1.07, "hart": true}
+ ],
+ "musik": {"track": "intervallo_ii", "teil": "streicher", "von": 111.65, "abstand": 25, "grund": "Sie erzaehlt ernst von ihrem Traum, Schauspielerin zu werden: alte Filmmusik macht die trockene Pointe danach groesser"},
+ "lufs": -12
+}
