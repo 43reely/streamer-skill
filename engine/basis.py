@@ -34,7 +34,7 @@ E = {
     'kerne': 3,                              # so viele Teile rendern gleichzeitig, auf schwachen Rechnern 1 oder 2
     'sprache': 'german',
     'musik': 'wechsel',                      # Hintergrundmusik: 'wechsel' = die Sounds aus musik.json reihum, {"track": "veridis_quo"} = immer derselbe, null = keine
-    'aktualisieren': 'fragen',               # neue Fassungen des Skills: 'fragen' = Bescheid sagen, 'selbst' = gleich laden, 'nie'
+    'aktualisieren': 'selbst',               # neue Fassungen des Skills: 'selbst' = vor jedem Clip nachsehen und gleich laden, 'fragen' = nur Bescheid sagen, 'nie'
 }
 if os.path.exists(DATEI): E.update({k: v for k, v in json.load(open(DATEI, encoding='utf-8')).items() if v not in ('', None) or k == 'musik'})
 
@@ -58,7 +58,7 @@ def _hilfe():
     """Mit --help, oder ohne Angaben, wo welche noetig sind: den Kopf des Skripts zeigen statt abzustuerzen."""
     s = os.path.abspath(sys.argv[0] or ''); n = os.path.basename(s)
     if os.path.normcase(os.path.dirname(s)) != os.path.normcase(HIER) or not os.path.isfile(s): return
-    if {'-h', '--help', '--hilfe'} & set(sys.argv[1:]) or len(sys.argv) < 2 and n not in ('einrichten.py', 'aktualisieren.py', 'stil.py', 'musik.py'):
+    if {'-h', '--help', '--hilfe'} & set(sys.argv[1:]) or len(sys.argv) < 2 and n not in ('start.py', 'einrichten.py', 'aktualisieren.py', 'stil.py', 'musik.py'):
         import ast
         sys.exit(print(ast.get_docstring(ast.parse(open(s, encoding='utf-8').read()))))
 
@@ -66,12 +66,30 @@ def _hilfe():
 def _richtiges_python():
     """Hat jemand ein Python ohne die noetigen Pakete erwischt, laeuft das Skript mit dem eingestellten noch einmal von vorn."""
     s = os.path.abspath(sys.argv[0] or ''); n = os.path.basename(s)
-    if os.path.normcase(os.path.dirname(s)) != os.path.normcase(HIER) or not os.path.isfile(s) or n in ('einrichten.py', 'aktualisieren.py') or os.environ.get('SE_NEU') == n: return
+    if os.path.normcase(os.path.dirname(s)) != os.path.normcase(HIER) or not os.path.isfile(s) or n in ('start.py', 'einrichten.py', 'aktualisieren.py') or os.environ.get('SE_NEU') == n: return
     art, paket = ('python_ton', 'torch') if n in ('hoeren.py', 'trennen.py', 'wortprobe.py') else ('python', 'cv2'); p = E[art]
     if importlib.util.find_spec(paket) is None and p and os.path.exists(p): sys.exit(subprocess.call([p, s, *sys.argv[1:]], env={**os.environ, 'SE_NEU': n}))
 
 
 _hilfe(); _richtiges_python()
+
+
+def sperre(ab, wie_viele=1):
+    """Haelt ein Stueck von <arbeitsordner>/laeuft.lock, bis die Datei geschlossen wird oder das Skript endet. -> die Datei, oder None, wenn gerade ein anderes Skript es haelt.
+    Byte 0 bis 63: eines fuer jedes Skript, das an einem Clip arbeitet. Byte 100: Einrichtung oder Update. So tauscht kein Update Dateien aus, mit denen gerade gerechnet wird."""
+    if not os.path.isdir(WURZEL): return open(os.devnull)
+    f = open(f'{WURZEL}/laeuft.lock', 'ab+')
+    try:
+        if os.name == 'nt': import msvcrt; f.seek(ab); msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, wie_viele)
+        else: import fcntl; fcntl.lockf(f, fcntl.LOCK_EX | fcntl.LOCK_NB, wie_viele, ab)
+        return f
+    except OSError: f.close(); return None
+
+
+def arbeitet(): return next((f for f in map(sperre, range(64)) if f), None)
+
+
+LAEUFT = None if os.path.basename(sys.argv[0] or '') in ('start.py', 'einrichten.py', 'aktualisieren.py') else arbeitet()
 
 
 def _suche(wunsch, liste):

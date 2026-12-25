@@ -34,12 +34,46 @@ Bild für Bild vermessen steht alles in [referenzen/STIL.md](referenzen/STIL.md)
 
 ---
 
+# Immer zuerst, bei jedem Clip
+
+Bevor du irgendetwas anderes tust, auch wenn der Skill gestern noch lief:
+
+```
+python start.py
+```
+
+Der Befehl dauert ein paar Sekunden, läuft im Ordner `engine` neben dieser Datei und erledigt drei Dinge:
+
+1. **Neueste Fassung.** Er schaut auf GitHub nach. Gibt es eine neuere, holt er sie und macht gleich mit ihr weiter. Eigener Stil, Sounds, Musik und Clips bleiben dabei unberührt.
+2. **Alles da?** Er prüft ffmpeg, die Python-Umgebung mit allen Paketen und die Modelle für Sprache, Gesichter, Schärfe und flüssige Bilder. Kleines lädt er gleich nach.
+3. **Eigener Stil.** Er zeigt, was der Nutzer sich gemerkt hat. Das geht allem in dieser Datei vor.
+
+| Er sagt | Du tust |
+|---|---|
+| `ALLES BEREIT` | mit dem Clip anfangen |
+| `NEUE FASSUNG GELADEN` | diese Datei noch einmal lesen, denn sie kann sich geändert haben. Dem Nutzer in einem Satz sagen, was neu ist |
+| `NICHT EINGERICHTET` oder `ES FEHLT NOCH` | **selbst installieren, nicht den Nutzer schicken.** Der Befehl dafür steht dabei: `python einrichten.py --alles`, im Hintergrund. Vorher ein Satz an den Nutzer: wie viel, wie lange, kostenlos. Danach gleich mit seinem Clip weitermachen |
+| `NICHT von selbst geladen` | jemand hat Dateien des Skills von Hand geändert. Dem Nutzer sagen, was neu ist, und fragen, ob die neue Fassung sie ersetzen darf |
+
+**Gibt es noch gar kein Python** (es kommt nichts, `Python was not found`, eine Zahl unter 3.11, oder der Microsoft Store geht auf), installierst du auch das selbst:
+
+```
+winget install -e --id Python.Python.3.12 --scope user --accept-source-agreements --accept-package-agreements
+```
+
+Sag dem Nutzer vorher in einem Satz, dass du Python installierst und damit dessen Lizenz (kostenlos, frei) angenommen wird. Das offene Fenster kennt den neuen Befehl noch nicht, darum bis zum nächsten Neustart der volle Weg, in PowerShell `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" start.py`, in Bash `"$LOCALAPPDATA/Programs/Python/Python312/python.exe" start.py`. Mac: `brew install python@3.12 ffmpeg`.
+
+**Mehr braucht der Skill nicht**, also auch nichts weiter installieren: kein Remotion, kein earshot, kein Node, kein Git, kein Schnittprogramm, keine Anmeldung. Bild, Schnitt und Tonmessung macht die eigene Engine mit ffmpeg.
+
+---
+
 # Der schnelle Weg
 
 So läuft jeder Clip. Ziel: 10 bis 15 Minuten, das meiste davon rechnet der Computer. Alle Befehle laufen im Ordner `engine` neben dieser Datei, also zuerst dorthin wechseln. `python` reicht immer, die Skripte finden die richtige Umgebung selbst. `<name>` ist ein kurzer Name ohne Leerzeichen, zum Beispiel `rohat-traum`.
 
 | | Befehl | Dauer | Danach |
 |---|---|---|---|
+| 0 | `python start.py` | 5 s | [neueste Fassung, alles installiert?](#immer-zuerst-bei-jedem-clip) Weiter erst bei `ALLES BEREIT` |
 | 1 | `python vorbereiten.py <name> "<link>"` | 2 bis 5 min | im Hintergrund starten, in der Zeit die kurze [Recherche](#1-kurz-recherchieren) |
 | 2 | kein Befehl: lesen, ansehen, entscheiden | | `arbeit/kontext.txt` lesen, `uebersicht.jpg` und `stille.jpg` ansehen, dann `schnitt.json` bearbeiten |
 | 3 | `python fertig.py <name> --vorschau` | 10 bis 30 s | Meldungen lesen, `ausgabe/bilder.jpg` ansehen, Fehler beheben, noch einmal |
@@ -51,11 +85,7 @@ Alles zu einem Clip liegt in `<arbeitsordner>/03_Produktion/<name>/`: der Plan `
 
 **Statt eines Clip-Links geht auch** eine Stelle aus einem ganzen Stream, einem YouTube-Video oder einer eigenen Aufnahme. Dann gehört die Stelle dazu: `--von 1:02:03 --bis 1:02:48` ([Fall 14](referenzen/FAELLE.md#14-eine-stelle-aus-einem-langen-video)).
 
-**Vor dem ersten Clip einer Sitzung:**
-
-1. Ist der Skill eingerichtet? `python einrichten.py` sagt `ALLES BEREIT` oder was fehlt. Beim ersten Mal nach [EINRICHTUNG.md](EINRICHTUNG.md) vorgehen, Teil 1.
-2. Den eigenen Stil des Nutzers lesen: `python stil.py`. Steht dort etwas, geht es allem in dieser Datei vor. (Es steht auch oben in jeder `kontext.txt`.)
-3. Die passende Referenz ansehen: Lies die `ERKLAERUNG.md` und sieh dir `bilder-1.jpg` an. Eine reicht.
+**Vor dem ersten Clip einer Sitzung** die passende Referenz ansehen: Lies die `ERKLAERUNG.md` und sieh dir `bilder-1.jpg` an. Eine reicht.
 
 | Der Clip zeigt | Vorbild |
 |---|---|
@@ -362,7 +392,12 @@ Passwörter gibst du nie ein. Ohne Verbindung: Datei zeigen, Text vorschlagen, e
 
 # Updates
 
-`vorbereiten.py` schaut einmal am Tag nach, ob es eine neue Fassung gibt. Meldet es eine, sag dem Nutzer, was neu ist, und frag, ob du sie holen sollst: `python aktualisieren.py --holen`. Eigener Stil, eigene Sounds, Musik und Clips bleiben. Zurück geht es mit `--zurueck`.
+Du musst an nichts denken: `start.py` schaut vor jedem Clip auf GitHub nach und holt eine neue Fassung von selbst, und falls das vergessen wurde, macht es `vorbereiten.py`. Ohne Internet geht es mit der vorhandenen Fassung weiter. Rechnet gerade noch ein anderer Clip, kommt die neue Fassung beim nächsten Mal.
+
+- **Was bleibt:** eigener Stil, eigene Sounds, Musik, Clips und Einstellungen. Sie liegen außerhalb des Skill-Ordners.
+- **Zurück zur alten Fassung:** `python aktualisieren.py --zurueck`. Danach fragt der Skill vor jedem Update.
+- **Lieber selbst entscheiden:** `python einrichten.py --aktualisieren fragen`, ganz aus mit `nie`.
+- **Änderungswünsche gehören in den eigenen Stil** (`stil.py`), nicht in die Dateien des Skills. Sonst kann er sich nicht mehr von selbst aktualisieren.
 
 ---
 
@@ -392,6 +427,7 @@ Passwörter gibst du nie ein. Ohne Verbindung: Datei zeigen, Text vorschlagen, e
 | Namensschild taucht mittendrin auf (Discord) | Ausschnitt dieser Person unten 36 Pixel kürzer |
 | Der Computer wird laut oder langsam | `python einrichten.py --kerne 1` |
 | Die Festplatte wird voll | `python fertig.py <name> --aufraeumen` löscht bei fertigen Clips die großen Zwischendateien. Original, Plan und Video bleiben |
+| Etwas ist nicht installiert (`No module named`, `ffmpeg` nicht gefunden) | `python start.py`, es findet und lädt, was fehlt |
 | Ein Programm wird von Windows blockiert | siehe [EINRICHTUNG.md](EINRICHTUNG.md), „Fehlermeldungen“. Den Schutz nie ausschalten |
 
 # Alle Dateien

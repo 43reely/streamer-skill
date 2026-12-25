@@ -20,10 +20,12 @@ Ergebnis in <arbeitsordner>/03_Produktion/<name>/:
 """
 import contextlib, difflib, io, json, os, re, shutil, subprocess, sys, time
 import basis      # als Erstes: nimmt das richtige Python, findet ffmpeg, stellt Umlaute ein
+import start
+if __name__ == '__main__': start.vor_dem_clip()      # neueste Fassung? Alles eingerichtet? Erst danach die Pakete laden, sie koennten ja fehlen
 import cv2
 import numpy as np
 import soundfile as sf
-import aktualisieren, erkennen as e, kontext, musik, stil, stream
+import einrichten, erkennen as e, kontext, musik, stil, stream
 
 HIER = os.path.dirname(os.path.abspath(__file__)); B, H = 1080, 1920
 FARBFOLGE = ['weiss', 'gelb', 'orange', 'rosa', 'gruen']
@@ -48,7 +50,9 @@ def zulaessig(q, von, bis):
     else:
         m = re.search(r'twitch\.tv/(?!videos/)(\w+)', q)
         if m: sys.exit(f'Das ist der Link zu einem Kanal, nicht zu einem Clip. Auf Twitch den Clip oeffnen, auf Teilen gehen, Link kopieren. Oder gute Clips suchen:  python finden.py {m[1].lower()} --zeit woche')
-        r = subprocess.run([*basis.E['ytdlp'], '--no-warnings', '--playlist-items', '1', '--print', '%(is_live)s %(duration)s', q], capture_output=True, text=True, encoding='utf-8', errors='replace'); t = r.stdout.split()
+        frage = lambda: subprocess.run([*basis.E['ytdlp'], '--no-warnings', '--playlist-items', '1', '--print', '%(is_live)s %(duration)s', q], capture_output=True, text=True, encoding='utf-8', errors='replace'); r = frage()
+        if r.returncode and einrichten.ytdlp_neu(): r = frage()
+        t = r.stdout.split()
         if r.returncode or len(t) < 2: sys.exit('Download gescheitert: ' + (r.stderr.strip().splitlines() or [q])[-1])
         if t[0] == 'True' and not (von and bis): sys.exit('Das ist ein laufender Livestream. Dort erst einen Clip erstellen und dessen Link nehmen')
         lang = float(t[1]) if re.fullmatch(r'[\d.]+', t[1]) else 0
@@ -63,7 +67,8 @@ def holen(q, ziel, von=None, bis=None):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(sek(von)), '-i', q, '-t', str(sek(bis) - sek(von)), '-map', '0:v:0', '-map', '0:a?', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', ziel], check=True); return True
     if os.path.exists(q): shutil.copy(q, ziel); return False
     lang = (von or bis) and not re.search(r'/clip/|clips\.twitch', q); teil = ['--download-sections', f"*{von or 0}-{bis or 'inf'}", '--force-keyframes-at-cuts'] if lang else []
-    for _ in range(3):
+    for n in range(3):
+        if n == 1: einrichten.ytdlp_neu()                                        # meistens liegt es daran
         if subprocess.run([*basis.E['ytdlp'], '-q', '--no-warnings', '-f', 'bv*[height<=1080]+ba/b', '--merge-output-format', 'mp4', *teil, '-o', ziel, q]).returncode == 0 and os.path.exists(ziel): return bool(lang)
     sys.exit('Download gescheitert: ' + q)
 
@@ -290,9 +295,7 @@ def main():
     a = sys.argv[1:]; opt = {}; t0 = time.time(); N = []                          # N: Notizen zum Aufbau, landen in kontext.txt
     for k in ('--von', '--bis', '--sprache', '--cam', '--modus', '--wechsel', '--namen', '--sperre', '--davor', '--danach'):
         if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
-    if not basis.SCHRIFT or not os.path.exists(basis.YUNET): sys.exit('Einrichtung fehlt: erst  python einrichten.py  ausfuehren')
     if len(a) != 2: sys.exit(__doc__)
-    aktualisieren.nachsehen()
     name, link = re.sub(r'[^\w.-]+', '-', a[0]).strip('-.') or 'clip', a[1]; ordner = f'{basis.PROD}/{name}'; arb = f'{ordner}/arbeit'; orig = f'{arb}/quelle.mp4'
     if not os.path.exists(orig): zulaessig(link, opt.get('--von'), opt.get('--bis'))
     os.makedirs(arb, exist_ok=True)

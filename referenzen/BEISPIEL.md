@@ -20,6 +20,16 @@ Es ist mit Absicht kein glatter Fall. Die Erkennung liegt beim Aufbau daneben, d
 
 > „Benutz den Streamer-Skill und mach aus diesem Link einen Clip: https://www.twitch.tv/trymacs/clip/BlindingFragileDumplingsKAPOW-Dp4kNoIJrXBp6h5Y“
 
+Zuerst wie vor jedem Clip `python start.py`. Es dauert ein paar Sekunden: neueste Fassung, alle Programme da, kein eigener Stil gespeichert.
+
+```
+Fassung 1.1 vom 25.12.2026, das ist die neueste
+Programme und Modelle: alles da
+Eigener Stil: noch keiner, es gilt der Standard
+
+ALLES BEREIT. Weiter mit:  python vorbereiten.py <kurzer-name> "<clip-link>"
+```
+
 Der Streamer steht im Link. Als Ordnername reicht etwas Kurzes: `trymacs-mew`. Der Befehl läuft im Hintergrund:
 
 ```

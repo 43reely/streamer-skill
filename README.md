@@ -6,11 +6,13 @@ Claude lädt den Clip, versteht mit Titel, Chat und Bild, worum es geht, schneid
 
 ![Vier Aufbauten: Cam mit Spiel, Cam mit Bild, zwei Streamer, eine Person im ganzen Bild](referenzen/bilder/aufbauten.jpg)
 
-**Fassung 1.0**, letztes Update 25.12.2026
+**Fassung 1.1**, letztes Update 25.12.2026
 
 ## So bekommst du ihn
 
-Den Text zum Einrichten findest du auf unserem Discord unter **Ressourcen**: [paidperview.net/discord](https://paidperview.net/discord). Du fügst ihn in Claude Code ein, den Rest macht Claude. Dort stehen auch neue Fassungen, und wenn etwas hakt, kannst du fragen.
+Den Text zum Einrichten findest du auf unserem Discord unter **Ressourcen**: [paidperview.net/discord](https://paidperview.net/discord). Du fügst ihn in Claude Code ein, den Rest macht Claude: Es sieht nach, welche Programme schon da sind, und installiert selbst, was fehlt. Wenn etwas hakt, kannst du dort fragen.
+
+**Er bleibt von selbst aktuell.** Vor jedem Clip schaut der Skill hier nach, ob es eine neue Fassung gibt, holt sie und benutzt sie gleich. Dein eigener Stil, deine Sounds und deine Clips bleiben dabei, wie sie sind. Wer lieber gefragt wird, sagt das einmal zu Claude.
 
 ## Was du brauchst
 

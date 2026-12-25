@@ -1,9 +1,19 @@
 {
  "name": "Streamer-Skill",
- "version": "1.0",
+ "version": "1.1",
  "datum": "2026-12-25",
  "quelle": "https://github.com/43reely/streamer-skill",
  "verlauf": [
+  {
+   "version": "1.1",
+   "datum": "25.12.2026",
+   "neu": [
+    "Holt sich vor jedem Clip die neueste Version",
+    "Prüft alle Programme und installiert selbst, was fehlt",
+    "Dein Stil, deine Sounds und deine Clips bleiben, wie sie sind",
+    "Schon eingerichtet? Claude bietet dir das Update von selbst an"
+   ]
+  },
   {
    "version": "1.0",
    "datum": "25.12.2026",

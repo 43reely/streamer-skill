@@ -1,79 +1,64 @@
 # Einrichtung
 
-Einmal pro Computer, **20 bis 40 Minuten**, fast alles davon ist Laden. Claude macht es, der Nutzer stimmt zu und legt am Ende fünf Sounds ab. Kein Git, keine Administratorrechte, keine Anmeldung.
+Einmal pro Computer, **20 bis 40 Minuten**, fast alles davon ist Laden. Claude macht alles, der Nutzer legt am Ende nur fünf Sounds ab. Kein Git, keine Administratorrechte, keine Anmeldung.
 
 ---
 
 # Teil 1: So richtet Claude den Skill ein
 
-Reihenfolge einhalten, nichts überspringen. Alle Befehle im Ordner `engine` dieses Skills ausführen. Der Nutzer ist oft kein Techniker: vor jedem Schritt ein Satz in einfachen Worten, was jetzt passiert.
+Du machst das selbst, von vorn bis hinten. Der Nutzer ist oft kein Techniker: Er soll nichts herunterladen, nichts suchen und nichts entscheiden müssen. Vor jedem Schritt ein Satz in einfachen Worten, was jetzt passiert.
 
-## 1. Passt der Computer?
+## 1. Nachsehen, was fehlt
 
-| Was | Nötig | Bemerkung |
-|---|---|---|
-| Windows 10 oder 11 | ja | dort erprobt. Mac und Linux sind vorgesehen, aber **nicht erprobt**: das vorher sagen |
-| rund 10 GB frei | ja | 5 GB werden geladen, ausgepackt sind es knapp 7 GB, der Rest ist Platz für Clips. Alles liegt im Arbeitsordner, nichts davon auf einem anderen Laufwerk |
-| 16 GB Arbeitsspeicher | empfohlen | die Spracherkennung braucht ein paar Minuten lang rund 3,5 GB davon, ohne NVIDIA-Karte rund 6 GB. Mit 8 GB geht es nur, wenn Browser und Spiele zu sind |
-| NVIDIA-Grafikkarte | nein | ohne sie dauert ein Clip deutlich länger, und zwei Schritte entfallen: Facecams scharf und flüssig rechnen. Alles andere ist gleich |
-| Git | nein | wird nirgends gebraucht |
-
-## 2. Python ab 3.11
+Im Ordner `engine` dieses Skills:
 
 ```
-python --version
+python start.py
 ```
 
-Kommt nichts, eine ältere Zahl oder der Microsoft Store auf: den Nutzer fragen, dann
+Der Befehl sagt genau, was auf diesem Computer schon da ist, was fehlt und wie viel zu laden ist. Gibt es noch kein Python, steht in [SKILL.md](SKILL.md#immer-zuerst-bei-jedem-clip), wie du es installierst. Nimm 3.12: Für die allerneuesten Fassungen gibt es den Rechenkern oft noch nicht, beide vertragen sich nebeneinander.
+
+| Computer | Geht es? |
+|---|---|
+| Windows 10 oder 11 | ja, dort erprobt |
+| Mac mit M-Prozessor, Linux | vorgesehen, aber **nicht erprobt**: das vorher sagen |
+| Mac mit Intel-Prozessor | nein, den Rechenkern gibt es dafür nicht mehr |
+| Platz auf der Platte | rund 10 GB. 5 GB werden geladen, ausgepackt sind es knapp 7 GB, der Rest ist für Clips |
+| Arbeitsspeicher | am besten 16 GB. Die Spracherkennung braucht ein paar Minuten lang rund 3,5 GB davon, ohne NVIDIA-Karte rund 6 GB. Mit 8 GB geht es nur, wenn Browser und Spiele zu sind |
+| NVIDIA-Grafikkarte | hilft, muss nicht. Ohne sie dauert ein Clip deutlich länger, und zwei Schritte entfallen: Facecams scharf und flüssig rechnen |
+
+## 2. Alles einrichten
+
+Ein Satz an den Nutzer, dann im **Hintergrund** starten:
+
+> „Ich richte jetzt alles ein: rund 5 GB, ein Programm für Videos und die Modelle für Sprache und Gesichter. Kostenlos, alles liegt in deinem Ordner. Das dauert 20 bis 40 Minuten, du musst nichts tun.“
 
 ```
-winget install -e --id Python.Python.3.12
+python einrichten.py --alles
 ```
 
-Das offene Fenster kennt den neuen Befehl noch nicht. Bis zum Neustart den vollen Weg nehmen: `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" einrichten.py`. Mac: `brew install python@3.12 ffmpeg`. Linux: `sudo apt install python3 python3-venv ffmpeg`.
+Der Befehl legt die Ordner an, lädt nur, was wirklich fehlt, und baut zum Schluss aus einem Referenzvideo acht Sekunden neu, von der Spracherkennung bis zum fertigen MP4. Fertig ist es erst mit `SELBSTTEST BESTANDEN` und `ALLES BEREIT`. Bricht etwas ab: denselben Befehl noch einmal, Fertiges bleibt.
 
-## 3. Arbeitsordner festlegen
-
-Dort landen Clips, Sounds, Programme und die fertigen Videos. **Es ist der Ordner, in dem die Sitzung läuft**, also der, in dem `.claude/skills/` liegt. `python einrichten.py` schlägt ihn selbst vor.
+**Der Arbeitsordner** ist der Ordner, in dem die Sitzung läuft, also der, in dem `.claude/skills/` liegt. Dort landen Clips, Sounds, Programme und die fertigen Videos. Zwei Fälle meldet der Befehl von selbst und nennt die Lösung: Der Ordner liegt in OneDrive, iCloud oder Dropbox (dann wanderten 7 GB in die Cloud), oder er liegt so tief, dass Windows dort nicht alle Dateien anlegen kann. Beide Male nimmst du einen anderen und sagst dem Nutzer, wo seine Videos jetzt liegen:
 
 ```
-python einrichten.py --arbeitsordner "C:/Clips"
+python einrichten.py --alles --arbeitsordner "C:/Clips"
 ```
 
-Das legt nur Ordner an und zeigt, was noch fehlt und wie groß es ist. Geladen wird noch nichts. Liegt der Ordner in OneDrive, iCloud oder Dropbox, warnt der Befehl: dann besser einen anderen nehmen, sonst wandern 7 GB in die Cloud. Liegt er sehr tief (mehr als 90 Zeichen im Weg), bricht der Befehl ab, weil Windows dort nicht alle Dateien anlegen kann: dann einen Ordner weiter oben nehmen, zum Beispiel `C:/Clips`, und die Sitzung dort neu öffnen.
-
-## 4. Laden, aber erst fragen
-
-Sag dem Nutzer, was kommt und wie viel, und warte auf sein Ja:
-
-> „Ich lade jetzt rund 5 GB: ein Programm für Videos, eine eigene Python-Umgebung und die Modelle für Spracherkennung, Gesichter, Schärfe und flüssige Bilder. Alles kostenlos, alles landet in deinem Ordner und geht mit ihm auch wieder weg. Passt das?“
-
-```
-python einrichten.py --laden
-```
-
-Das dauert je nach Leitung 5 bis 30 Minuten, also **im Hintergrund starten**. Abgebrochen? Denselben Befehl noch einmal, Fertiges bleibt. Jede Modelldatei wird mit ihrer Prüfsumme verglichen.
-
-| Was | Woher | Größe | Lizenz |
+| Was geladen wird | Woher | Größe | Lizenz |
 |---|---|---|---|
 | ffmpeg (nur Windows) | gyan.dev, die Fassung, auf die ffmpeg.org verweist | 120 MB | GPL |
 | torch, der Rechenkern | pytorch.org, passend zur Grafikkarte | 200 MB bis 3 GB | BSD |
-| opencv, numpy, pillow, soundfile, transformers, demucs, yt-dlp | pypi.org | 400 MB | frei |
+| opencv, numpy, pillow, soundfile, transformers, demucs, yt-dlp, deno | pypi.org | 450 MB | frei |
 | Whisper large-v3-turbo, Spracherkennung | huggingface.co | 1,6 GB | MIT |
-| HTDemucs, trennt Stimme und Rest | Meta | 80 MB | MIT |
+| HTDemucs, trennt Stimme und Rest | huggingface.co | 80 MB | MIT |
 | YuNet, findet Gesichter | OpenCV | 0,2 MB | MIT |
 | Real-ESRGAN, macht Facecams scharf | GitHub | 5 und 64 MB | BSD-3 |
 | RIFE 4.25, macht Facecams flüssig | GitHub | 24 MB | MIT |
 
-## 5. Selbsttest
+Jede Modelldatei wird mit ihrer Prüfsumme verglichen. Einzeln gehen die Schritte auch: `--arbeitsordner <ordner>`, `--laden`, `--test`.
 
-```
-python einrichten.py --test
-```
-
-Baut aus einem Referenzvideo acht Sekunden neu, von der Spracherkennung bis zum fertigen MP4. Dauert 1 bis 5 Minuten, ohne NVIDIA-Karte bis zu 10, und muss mit `SELBSTTEST BESTANDEN` enden. Erst dann ist es fertig eingerichtet.
-
-## 6. Dem Nutzer sagen, was noch fehlt
+## 3. Dem Nutzer sagen, was noch fehlt
 
 Sounds und Musik darf der Skill nicht mitliefern, sie gehören jemandem. Sag es genau so konkret:
 
@@ -98,13 +83,13 @@ Sounds und Musik darf der Skill nicht mitliefern, sie gehören jemandem. Sag es 
 
 ## Einstellungen
 
-Sie stehen in `~/.streamer-edit.json` im Benutzerordner, nicht im Skill. Was fehlt, nimmt den Standard. Die ersten drei gehen auch direkt: `python einrichten.py --kerne 2 --sprache english --aktualisieren selbst`.
+Sie stehen in `~/.streamer-edit.json` im Benutzerordner, nicht im Skill. Was fehlt, nimmt den Standard. Die ersten drei gehen auch direkt: `python einrichten.py --kerne 2 --sprache english --aktualisieren fragen`.
 
 | Schlüssel | Bedeutung |
 |---|---|
 | `kerne` | so viele Teile rendern gleichzeitig. Wird der Rechner zäh: 1 |
 | `sprache` | Sprache der Clips: `german`, `english`, `turkish` und so weiter. Für einen einzelnen Clip `--sprache english` hinter `vorbereiten.py` |
-| `aktualisieren` | `fragen` (Standard), `selbst` oder `nie` |
+| `aktualisieren` | `selbst` (Standard): vor jedem Clip nachsehen und eine neue Fassung gleich holen. `fragen`: erst Bescheid sagen. `nie`: gar nicht nachsehen |
 | `musik` | `"wechsel"` (Standard), `{"track": "veridis_quo"}` für immer denselben, `null` für keine |
 | `schaerfer_art` | `"schnell"` (Standard) oder `"fein"`: rund zehnmal so lange, Augen und Haare etwas genauer |
 | `schaerfer_pause` | `[30, 8]` heißt: nach 30 s Rechnen 8 s Pause für die Grafikkarte. Wird sie heiß oder stürzt der Rechner ab, die Pause vergrößern |
@@ -117,25 +102,30 @@ Schrift, Farben, Sounds, Zoom und eigene Regeln stehen **nicht** hier, sondern i
 
 ## Updates
 
-Einmal am Tag sieht `vorbereiten.py` nach, ob es eine neue Fassung gibt, und sagt Bescheid. Übertragen wird dabei nichts, es wird nur eine kleine Datei gelesen.
+Vor jedem Clip sieht der Skill auf GitHub nach, ob es eine neue Fassung gibt, und holt sie von selbst. Übertragen wird dabei nichts, es wird nur eine kleine Datei gelesen. Von Hand geht es auch:
 
 ```
 python aktualisieren.py              gibt es etwas Neues, und was?
 python aktualisieren.py --holen      laden. Die alte Fassung wird vorher ganz gesichert
-python aktualisieren.py --zurueck    die alte wieder einsetzen
+python aktualisieren.py --zurueck    die alte wieder einsetzen. Danach wird vor jedem Update gefragt
 ```
 
-Ein Update ersetzt den Ordner des Skills. Eigener Stil, Sounds, Musik, Clips und Einstellungen liegen außerhalb und bleiben unberührt. Hat jemand die Dateien des Skills selbst geändert, meldet sich der Befehl vorher und legt die geänderte Fassung beiseite.
+Ein Update ersetzt den Ordner des Skills, jede Datei wird vorher mit ihrer Prüfsumme verglichen. Eigener Stil, Sounds, Musik, Clips und Einstellungen liegen außerhalb und bleiben unberührt. Hat jemand die Dateien des Skills selbst geändert, wird nichts von selbst ersetzt, sondern erst gefragt.
+
+Wer lieber selbst entscheidet: `python einrichten.py --aktualisieren fragen`. Der Preis dafür, dass alles von selbst aktuell bleibt: Man vertraut dem GitHub-Konto, von dem der Skill kommt, so wie bei jeder App, die sich selbst aktualisiert.
 
 ## Fehlermeldungen
 
 | Meldung oder Problem | Was tun |
 |---|---|
-| `Einrichtung fehlt` | `python einrichten.py` sagt, was fehlt, `--laden` holt es |
+| `NICHT EINGERICHTET`, `ES FEHLT NOCH`, `No module named …` | `python einrichten.py --alles` holt alles, was fehlt |
+| `Python was not found`, der Microsoft Store geht auf | es gibt noch kein Python, siehe [SKILL.md](SKILL.md#immer-zuerst-bei-jedem-clip) |
+| `DIE EINRICHTUNG LAEUFT GERADE SCHON` | warten, nicht noch einmal starten |
+| `DLL load failed while importing cv2` | dem Windows fehlen die Medienteile (Windows N). Einstellungen, System, Optionale Features, „Media Feature Pack“ hinzufügen, neu starten |
 | `WinError 4551`, „Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert“ | Der Windows-Schutz „Smart App Control“ kennt eine Datei noch nicht. **Den Schutz nie abschalten und das auch nie empfehlen**, er lässt sich danach nicht einfach wieder einschalten. Erst prüfen, ob Internet da ist (Windows fragt online nach), dann in ein paar Stunden noch einmal. Hilft das nicht, das blockierte Paket in einer etwas älteren Fassung nehmen: `"<python aus den Einstellungen>" -m pip install "<paket>==<ältere Nummer>"` |
 | `Die Spracherkennung ist gescheitert` | der Grund steht darunter und ganz in `arbeit/hoeren.log`. `out of memory`: Browser, Spiele und OBS schließen, dann denselben Befehl noch einmal |
 | `ACHTUNG: nur … GB Arbeitsspeicher frei` | der Lauf geht weiter, kann aber sehr lange dauern. Besser Browser und Spiele schließen und neu starten |
-| `Download gescheitert` | `"<python>" -m pip install -U "yt-dlp[default]"`. Sonst das MP4 selbst herunterladen und den Dateiweg statt des Links angeben |
+| `Download gescheitert` | der Skill hat yt-dlp dabei schon selbst erneuert. Stimmt der Link, und gibt es den Clip noch? Sonst das MP4 herunterladen lassen und den Dateiweg statt des Links angeben |
 | `Kein Chat verfuegbar` | die Aufzeichnung des Streams ist gelöscht oder es ist kein Twitch-Clip. Alles läuft weiter, der Witz muss dann aus Bild und Ton kommen |
 | `Stelle im Stream nicht gefunden` | wie oben, dann gehen auch `--davor` und `--danach` nicht |
 | `Mehr aus dem Stream zu holen hat nicht geklappt` | die Aufzeichnung ist weg oder dort stummgeschaltet, das macht Twitch bei Musik. Es geht mit dem Clip weiter, sein Ton stimmt |
